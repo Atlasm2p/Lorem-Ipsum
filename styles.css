@@ -1,0 +1,359 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #757d84;
+    padding: 0 24px;
+    height: 56px;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    margin-right: 24px;
+}
+
+.navbar-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-right: 8px;
+}
+
+.navbar-link:hover {
+    opacity: 1;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+}
+
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 48px auto 0 auto;
+    padding: 0 24px;
+    gap: 32px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 48px;
+}
+
+.sidebar-btn {
+    padding: 16px 32px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.sidebar-btn:hover {
+    background: #f5f5f5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.content {
+    flex: 1;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.content h1 {
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    margin-top: 0;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.highlight {
+    border: 2px solid #d32f2f;
+    padding: 2px 8px;
+    font-weight: 600;
+    color: #222;
+    background: #fff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.grid-item {
+    background: #fafbfc;
+    border-radius: 6px;
+    padding: 18px 16px;
+    font-size: 1rem;
+    color: #333;
+    min-height: 90px;
+    box-sizing: border-box;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* MD Menu Components - Hidden by default */
+.md-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0;
+    width: 30px;
+    height: 24px;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 16px;
+    cursor: pointer;
+}
+
+.md-menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: white;
+    transition: transform 0.3s;
+}
+
+.md-menu {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: #757d84;
+    padding: 16px;
+}
+
+.md-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.md-nav-item {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.md-nav-label {
+    display: block;
+    color: white;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.md-options {
+    display: none;
+    padding-left: 16px;
+}
+
+.md-option {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 8px 0;
+    opacity: 0.8;
+}
+
+/* MD Styles */
+@media (max-width: 1024px) {
+    .navbar-link {
+        display: none;
+    }
+    
+    .md-menu-toggle {
+        display: flex;
+    }
+    
+    .sidebar {
+        display: none;
+    }
+
+    .md-menu.show {
+        display: block;
+    }
+    
+    .md-options.show {
+        display: block;
+    }
+
+    .container {
+        margin-top: 24px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+}
+
+/* SM Styles */
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        padding: 12px;
+    }
+    .navbar-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .container {
+        padding: 0 8px;
+    }
+    .sidebar {
+        flex-direction: column;
+        gap: 8px;
+        margin: 0 0 16px 0;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==== SM MENU ADJUSTMENTS ==== */
+@media (max-width: 700px) {
+  /* Navbar layout */
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 12px;
+  }
+
+  .navbar-left {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .navbar-brand {
+    font-size: 1.3rem;
+  }
+
+  /* Hide search input in navbar */
+  .navbar-right .search-input {
+    display: none;
+  }
+
+  /* SM menu (hamburger panel) */
+  .md-menu {
+    background: #757d84;
+    padding: 16px 12px;
+  }
+
+  .md-menu.show {
+    display: block;
+  }
+
+  /* Add search bar to the top of menu */
+  .md-search {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  /* Menu links */
+  .md-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .md-nav-item,
+  .md-option {
+    color: white;
+    font-size: 1.1rem;
+  }
+
+  .md-options {
+    padding-left: 16px;
+  }
+
+  /* Sidebar hidden, grid 1-column */
+  .sidebar {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .grid-item {
+    font-size: 0.95rem;
+    padding: 14px 12px;
+  }
+}
+/* Default (LG) layout shows navbar search */
+.search-input {
+  display: inline-block;
+}
+
+/* Hide navbar search on MD and SM */
+@media (max-width: 1024px) {
+  .navbar-right .search-input {
+    display: none;
+  }
+}
+
+/* SM-specific search (in hamburger menu) */
+@media (max-width: 700px) {
+  .md-search {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    box-sizing: border-box; /* ✅ ensures padding stays inside width */
+  }
